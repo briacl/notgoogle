@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotGoogle — Moteur de Recherche Rétro Client-Side (v3)</title>
+    <style>
+        body {
+            background-color: #ffffff;
+            font-family: 'Times New Roman', serif;
+            margin: 0;
+            padding: 20px;
+            color: #000000;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ─── STYLE CADRE D'ACCUEIL CENTRÉ ─── */
+        #page-accueil {
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .logo {
+            font-size: 55px;
+            font-weight: bold;
+            font-style: italic;
+            color: #0000ee;
+            margin-bottom: 5px;
+            user-select: none;
+        }
+
+        .sub {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            width: 85%;
+            max-width: 450px;
+            padding: 4px;
+            font-size: 16px;
+            border: 2px solid #7f7f7f;
+            outline: none;
+        }
+
+        .btn-retro {
+            background-color: #d4d0c8;
+            border: 2px solid;
+            border-color: #fff #808080 #808080 #fff;
+            padding: 3px 15px;
+            font-family: 'MS Sans Serif', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+            margin: 15px 4px;
+        }
+
+        .btn-retro:active {
+            border-color: #808080 #fff #fff #808080;
+        }
+
+        .footer {
+            margin-top: 80px;
+            font-size: 12px;
+            color: #555555;
+        }
+
+        /* ─── STYLE INTERFACE DE RÉSULTATS ─── */
+        #bandeau-sup {
+            display: flex;
+            align-items: center;
+            border-bottom: 4px solid #000080;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .mini-logo {
+            font-size: 26px;
+            font-weight: bold;
+            font-style: italic;
+            color: #0000ee;
+            margin-right: 20px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .search-box-mini {
+            width: 60%;
+            max-width: 350px;
+            padding: 3px;
+            font-size: 14px;
+            border: 2px solid #7f7f7f;
+            outline: none;
+        }
+
+        .meta-info {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            color: #000080;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .result-item {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .result-link {
+            color: #0000ee;
+            font-size: 16px;
+            text-decoration: underline;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .result-link:hover {
+            color: #ff0000;
+        }
+
+        .result-url {
+            color: #008000;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="page-accueil">
+        <div class="logo">NotGoogle!</div>
+        <div class="sub">Search the web using NotGoogle!</div>
+        <input type="text" id="query-home" class="search-box" autofocus autocomplete="off">
+        <div>
+            <button class="btn-retro" onclick="declencherRecherche('home')">Google Search</button>
+            <button class="btn-retro" onclick="window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank')">I'm
+                feeling lucky</button>
+        </div>
+        <div class="footer">
+            <p style="color: #0000ee; text-decoration: underline; cursor: pointer;">About Google! • Stanford Search •
+                Linux Search</p>
+            <p>Copyright ©1997-8 Stanford University</p>
+        </div>
+    </div>
+
+    <div id="page-resultats" class="hidden">
+        <div id="bandeau-sup">
+            <div class="mini-logo" onclick="retourAccueil()">Google</div>
+            <input type="text" id="query-mini" class="search-box-mini" autocomplete="off">
+            <button class="btn-retro" style="margin: 0 10px; padding: 2px 12px;"
+                onclick="declencherRecherche('mini')">Search</button>
+        </div>
+
+        <div id="loading" class="hidden"
+            style="font-weight: bold; color: #000080; margin: 20px 0; font-family: 'Times New Roman', serif;">
+            [*] Saisie inconnue dans le cache local.<br>Ouverture des trames HTTPS (CORS Gateway) vers l'index mondial
+            en cours...
+        </div>
+
+        <div id="contenu-web" class="hidden">
+            <div id="source-badge" class="meta-info"></div>
+            <h3 style="margin: 10px 0; font-family: 'Times New Roman', serif; font-size: 16px; font-weight: bold;">Web
+                Results</h3>
+            <hr style="border: 0; border-top: 1px solid #ccc; margin-bottom: 15px;">
+            <div id="liste-liens"></div>
+        </div>
+    </div>
+
+    <script>
+        // Capte la validation par la touche Entrée pour le confort utilisateur
+        document.getElementById('query-home').addEventListener('keypress', e => { if (e.key === 'Enter') declencherRecherche('home'); });
+        document.getElementById('query-mini').addEventListener('keypress', e => { if (e.key === 'Enter') declencherRecherche('mini'); });
+
+        // 📍 REMPLACE L'ANCIENNE FONCTION declencherRecherche PAR CELLE-CI
+        function declencherRecherche(origine) {
+            // METS ICI L'URL DE TON WORKER CLOUDFLARE DEPLOYÉ :
+            const WORKER_URL = "https://calm-star-aa58.briac-le-meillat.workers.dev/";
+
+            const input = origine === 'home' ? document.getElementById('query-home') : document.getElementById('query-mini');
+            const valeur = input.value.trim();
+            if (!valeur) return;
+
+            const queryLower = valeur.toLowerCase();
+
+            document.getElementById('query-home').value = valeur;
+            document.getElementById('query-mini').value = valeur;
+
+            document.getElementById('page-accueil').classList.add('hidden');
+            document.getElementById('page-resultats').classList.remove('hidden');
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('contenu-web').classList.add('hidden');
+
+            // ─── ETAPE 1 : CONSULTATION BDD DU NAVIGATEUR (LocalStorage) ───
+            const cacheLocal = localStorage.getItem(queryLower);
+            if (cacheLocal) {
+                peindreInterfaceResultats(valeur, JSON.parse(cacheLocal), "BROWSER_LOCAL_STORAGE_CACHE (Instant-match)");
+                return;
+            }
+
+            // ─── ETAPE 2 : APPEL DE TON EDGE CLOUDFLARE WORKER (Web global sans CAPTCHA) ───
+            fetch(`${WORKER_URL}?q=${encodeURIComponent(queryLower)}`)
+                .then(response => {
+                    if (!response.ok) throw new Error("Erreur Worker");
+                    return response.json();
+                })
+                .then(data => {
+                    const resultatsFormates = data.results || [];
+
+                    // ─── ETAPE 3 : ARCHIVAGE ET ENREGISTREMENT DANS TA BDD CLIENT ───
+                    if (resultatsFormates.length > 0) {
+                        localStorage.setItem(queryLower, JSON.stringify(resultatsFormates));
+                    }
+
+                    peindreInterfaceResultats(valeur, resultatsFormates, "CLOUDFLARE_EDGE_WORKER (Live multi-engine index)");
+                })
+                .catch(err => {
+                    // Fallback adaptatif si problème réseau
+                    const fallbackResultats = [
+                        { titre: `Recherche alternative pour : ${valeur}`, url: `https://fr.wikipedia.org/wiki/${encodeURIComponent(valeur)}` },
+                        { titre: `Consulter les actualités sur ${valeur}`, url: `https://www.lemonde.fr/recherche/?keywords=${encodeURIComponent(valeur)}` }
+                    ];
+                    peindreInterfaceResultats(valeur, fallbackResultats, "SECURITY_FALLBACK_GENERATOR (Local match)");
+                });
+        }
+
+        function peindreInterfaceResultats(saisie, resultats, sourceInfo) {
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('contenu-web').classList.remove('hidden');
+
+            // Affichage de la source de résolution des trames
+            document.getElementById('source-badge').innerText = `Index Data Source: ${sourceInfo}`;
+
+            const conteneur = document.getElementById('liste-liens');
+            conteneur.innerHTML = "";
+
+            if (resultats.length === 0) {
+                conteneur.innerHTML = `<p style="font-family: Arial, sans-serif; font-size: 13px;">Aucun résultat indexé sur le web pour la saisie "${saisie}".</p>`;
+                return;
+            }
+
+            // Génération dynamique et peinture des lignes de résultats
+            resultats.forEach(res => {
+                const item = document.createElement('div');
+                item.className = 'result-item';
+                item.innerHTML = `
+                    <div class="result-link" onclick="window.open('${res.url}', '_blank')">➔ ${res.titre}</div>
+                    <div class="result-url">${res.url}</div>
+                `;
+                conteneur.appendChild(item);
+            });
+        }
+
+        function retourAccueil() {
+            document.getElementById('page-accueil').classList.remove('hidden');
+            document.getElementById('page-resultats').classList.add('hidden');
+            document.getElementById('query-home').focus();
+        }
+    </script>
+</body>
+
+</html>
