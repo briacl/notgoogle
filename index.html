@@ -12,6 +12,7 @@
             margin: 0;
             padding: 20px;
             color: #000000;
+            transition: background 0.3s;
         }
 
         .hidden {
@@ -128,23 +129,246 @@
             font-size: 12px;
             margin-top: 2px;
         }
+
+        /* ─── MODE MODERNE ─── */
+        body.modern {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 0;
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        body.modern #page-accueil {
+            margin-top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0 0 20vh 0;
+        }
+
+        body.modern .logo {
+            font-size: 28px;
+            font-weight: 500;
+            font-style: normal;
+            color: #1a1a1a;
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        body.modern .sub {
+            display: none;
+        }
+
+        body.modern .search-box {
+            width: 340px;
+            max-width: 340px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 14px;
+            padding: 12px 48px 12px 44px;
+            font-size: 15px;
+            font-family: inherit;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        body.modern .search-box:focus {
+            border-color: #c0c0c0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+        }
+
+        .modern-search-wrapper {
+            position: relative;
+            z-index: 2;
+            display: none;
+            width: 340px;
+        }
+
+        body.modern .modern-search-wrapper {
+            display: block;
+        }
+
+        body.modern .search-box-classic-wrapper {
+            display: none;
+        }
+
+        .modern-search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            pointer-events: none;
+        }
+
+        .modern-submit-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #bbb;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            z-index: 3;
+        }
+
+        .modern-submit-icon:hover {
+            color: #888;
+        }
+
+        body.modern .btn-retro {
+            display: none;
+        }
+
+        body.modern .footer {
+            display: none;
+        }
+
+        /* gradient blob */
+        .modern-glow {
+            display: none;
+            position: absolute;
+            top: 42%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 320px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body.modern .modern-glow {
+            display: block;
+        }
+
+        .modern-glow::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 55% 80% at 20% 50%, rgba(0, 136, 255, 0.55) 0%, transparent 70%),
+                        radial-gradient(ellipse 55% 80% at 80% 50%, rgba(255, 0, 200, 0.45) 0%, transparent 70%);
+            filter: blur(32px);
+        }
+
+        /* toggle button */
+        .btn-mode-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(255,255,255,0.8);
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 7px 16px;
+            font-size: 12px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            cursor: pointer;
+            color: #555;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            z-index: 100;
+            transition: box-shadow 0.2s;
+        }
+
+        body:not(.modern) .btn-mode-toggle {
+            font-family: 'MS Sans Serif', sans-serif;
+            background: #d4d0c8;
+            border: 2px solid;
+            border-color: #fff #808080 #808080 #fff;
+            border-radius: 0;
+            box-shadow: none;
+            bottom: 20px;
+            right: 20px;
+        }
+
+        body:not(.modern) .btn-mode-toggle:active {
+            border-color: #808080 #fff #fff #808080;
+        }
+
+        .btn-mode-toggle:hover {
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+        }
+
+        /* modern results page */
+        body.modern #bandeau-sup {
+            border-bottom: 1px solid #ebebeb;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(8px);
+        }
+
+        body.modern .mini-logo {
+            font-style: normal;
+            font-weight: 500;
+            color: #1a1a1a;
+            font-size: 20px;
+        }
+
+        body.modern .search-box-mini {
+            border-radius: 20px;
+            border: 1.5px solid #e0e0e0;
+            padding: 7px 16px;
+            font-family: inherit;
+        }
+
+        body.modern .result-link {
+            color: #1a0dab;
+        }
+
+        body.modern .result-link:hover {
+            color: #1a0dab;
+            text-decoration: underline;
+        }
+
+        body.modern #bandeau-sup .btn-retro {
+            display: inline-block;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
     </style>
 </head>
 
 <body>
 
     <div id="page-accueil">
+        <div class="modern-glow"></div>
         <div class="logo">NotGoogle!</div>
         <div class="sub">Search the web using NotGoogle!</div>
-        <input type="text" id="query-home" class="search-box" autofocus autocomplete="off">
-        <div>
+
+        <!-- Modern search wrapper (shown in modern mode) -->
+        <div class="modern-search-wrapper">
+            <svg class="modern-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" id="query-home-modern" class="search-box" placeholder="Recherchez avec NotGoogle..." autocomplete="off">
+            <button class="modern-submit-icon" onclick="declencherRecherche('home-modern')" title="Rechercher">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Classic search wrapper (shown in classic mode) -->
+        <div class="search-box-classic-wrapper">
+            <input type="text" id="query-home" class="search-box" autofocus autocomplete="off">
+        </div>
+
+        <div class="classic-buttons">
             <button class="btn-retro" onclick="declencherRecherche('home')">Google Search</button>
-            <button class="btn-retro" onclick="window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank')">I'm
-                feeling lucky</button>
+            <button class="btn-retro" id="btn-modern-version" onclick="setMode('modern')">Modern Version</button>
+            <button class="btn-retro" onclick="window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank')">I'm feeling lucky</button>
         </div>
         <div class="footer">
-            <p style="color: #0000ee; text-decoration: underline; cursor: pointer;">About Google! • Stanford Search •
-                Linux Search</p>
+            <p style="color: #0000ee; text-decoration: underline; cursor: pointer;">About Google! • Stanford Search • Linux Search</p>
             <p>Copyright ©1997-8 Stanford University</p>
         </div>
     </div>
@@ -172,23 +396,69 @@
         </div>
     </div>
 
+    <!-- Toggle button always visible -->
+    <button class="btn-mode-toggle" id="btn-mode-toggle" onclick="toggleMode()"></button>
+
     <script>
-        // Capte la validation par la touche Entrée pour le confort utilisateur
+        // ─── GESTION DES MODES ───
+        function setMode(mode) {
+            localStorage.setItem('notgoogle_mode', mode);
+            applyMode(mode);
+        }
+
+        function toggleMode() {
+            const current = localStorage.getItem('notgoogle_mode') || 'classic';
+            setMode(current === 'modern' ? 'classic' : 'modern');
+        }
+
+        function applyMode(mode) {
+            const body = document.body;
+            const toggleBtn = document.getElementById('btn-mode-toggle');
+            const classicWrapper = document.querySelector('.search-box-classic-wrapper');
+            const modernWrapper = document.querySelector('.modern-search-wrapper');
+            const classicButtons = document.querySelector('.classic-buttons');
+
+            if (mode === 'modern') {
+                body.classList.add('modern');
+                toggleBtn.textContent = 'Classic Version';
+                classicWrapper.style.display = 'none';
+                modernWrapper.style.display = 'block';
+                classicButtons.style.display = 'none';
+                document.getElementById('query-home-modern').focus();
+            } else {
+                body.classList.remove('modern');
+                toggleBtn.textContent = 'Modern Version';
+                classicWrapper.style.display = '';
+                modernWrapper.style.display = 'none';
+                classicButtons.style.display = '';
+                document.getElementById('query-home').focus();
+            }
+        }
+
+        // Initialisation au chargement
+        const savedMode = localStorage.getItem('notgoogle_mode') || 'classic';
+        applyMode(savedMode);
+
+        // ─── ÉVÉNEMENTS CLAVIER ───
         document.getElementById('query-home').addEventListener('keypress', e => { if (e.key === 'Enter') declencherRecherche('home'); });
+        document.getElementById('query-home-modern').addEventListener('keypress', e => { if (e.key === 'Enter') declencherRecherche('home-modern'); });
         document.getElementById('query-mini').addEventListener('keypress', e => { if (e.key === 'Enter') declencherRecherche('mini'); });
 
-        // 📍 REMPLACE L'ANCIENNE FONCTION declencherRecherche PAR CELLE-CI
         function declencherRecherche(origine) {
-            // METS ICI L'URL DE TON WORKER CLOUDFLARE DEPLOYÉ :
             const WORKER_URL = "https://calm-star-aa58.briac-le-meillat.workers.dev/";
 
-            const input = origine === 'home' ? document.getElementById('query-home') : document.getElementById('query-mini');
+            let input;
+            if (origine === 'home') input = document.getElementById('query-home');
+            else if (origine === 'home-modern') input = document.getElementById('query-home-modern');
+            else input = document.getElementById('query-mini');
+
             const valeur = input.value.trim();
             if (!valeur) return;
 
             const queryLower = valeur.toLowerCase();
 
             document.getElementById('query-home').value = valeur;
+            document.getElementById('query-home-modern').value = valeur;
             document.getElementById('query-mini').value = valeur;
 
             document.getElementById('page-accueil').classList.add('hidden');
@@ -196,14 +466,12 @@
             document.getElementById('loading').classList.remove('hidden');
             document.getElementById('contenu-web').classList.add('hidden');
 
-            // ─── ETAPE 1 : CONSULTATION BDD DU NAVIGATEUR (LocalStorage) ───
             const cacheLocal = localStorage.getItem(queryLower);
             if (cacheLocal) {
                 peindreInterfaceResultats(valeur, JSON.parse(cacheLocal), "BROWSER_LOCAL_STORAGE_CACHE (Instant-match)");
                 return;
             }
 
-            // ─── ETAPE 2 : APPEL DE TON EDGE CLOUDFLARE WORKER (Web global sans CAPTCHA) ───
             fetch(`${WORKER_URL}?q=${encodeURIComponent(queryLower)}`)
                 .then(response => {
                     if (!response.ok) throw new Error("Erreur Worker");
@@ -211,16 +479,12 @@
                 })
                 .then(data => {
                     const resultatsFormates = data.results || [];
-
-                    // ─── ETAPE 3 : ARCHIVAGE ET ENREGISTREMENT DANS TA BDD CLIENT ───
                     if (resultatsFormates.length > 0) {
                         localStorage.setItem(queryLower, JSON.stringify(resultatsFormates));
                     }
-
                     peindreInterfaceResultats(valeur, resultatsFormates, "CLOUDFLARE_EDGE_WORKER (Live multi-engine index)");
                 })
                 .catch(err => {
-                    // Fallback adaptatif si problème réseau
                     const fallbackResultats = [
                         { titre: `Recherche alternative pour : ${valeur}`, url: `https://fr.wikipedia.org/wiki/${encodeURIComponent(valeur)}` },
                         { titre: `Consulter les actualités sur ${valeur}`, url: `https://www.lemonde.fr/recherche/?keywords=${encodeURIComponent(valeur)}` }
@@ -232,8 +496,6 @@
         function peindreInterfaceResultats(saisie, resultats, sourceInfo) {
             document.getElementById('loading').classList.add('hidden');
             document.getElementById('contenu-web').classList.remove('hidden');
-
-            // Affichage de la source de résolution des trames
             document.getElementById('source-badge').innerText = `Index Data Source: ${sourceInfo}`;
 
             const conteneur = document.getElementById('liste-liens');
@@ -244,7 +506,6 @@
                 return;
             }
 
-            // Génération dynamique et peinture des lignes de résultats
             resultats.forEach(res => {
                 const item = document.createElement('div');
                 item.className = 'result-item';
@@ -259,7 +520,12 @@
         function retourAccueil() {
             document.getElementById('page-accueil').classList.remove('hidden');
             document.getElementById('page-resultats').classList.add('hidden');
-            document.getElementById('query-home').focus();
+            const mode = localStorage.getItem('notgoogle_mode') || 'classic';
+            if (mode === 'modern') {
+                document.getElementById('query-home-modern').focus();
+            } else {
+                document.getElementById('query-home').focus();
+            }
         }
     </script>
 </body>
